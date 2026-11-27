@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Wedding Dream 🎀</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#fff8fa;
+    font-family:'DM Sans',sans-serif;
+    overflow-x:hidden;
+    color:#754b59;
+}
+
+.screen{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+}
+
+#opening{
+    background:
+    radial-gradient(circle at 50% 45%, #ffe5ed, #fff8fa 70%);
+}
+
+.petal{
+    position:absolute;
+    top:-30px;
+    color:#e6a6b8;
+    opacity:.6;
+    animation:fall linear infinite;
+    pointer-events:none;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+.content{
+    text-align:center;
+    z-index:2;
+    padding:25px;
+}
+
+.tag{
+    font-size:11px;
+    letter-spacing:4px;
+    color:#bd8296;
+    margin-bottom:20px;
+}
+
+h1{
+    font-family:'Playfair Display',serif;
+    font-weight:400;
+    font-size:clamp(36px,7vw,65px);
+    color:#a5637d;
+    line-height:1.2;
+}
+
+.subtitle{
+    margin-top:14px;
+    font-size:14px;
+    letter-spacing:1px;
+    color:#9d7484;
+}
+
+.envelope{
+    position:relative;
+    width:250px;
+    height:170px;
+    margin:75px auto 25px;
+    background:#e9b9c9;
+    border-radius:5px;
+    cursor:pointer;
+    box-shadow:0 20px 50px rgba(170,100,130,.15);
+    transition:transform .4s;
+}
+
+.envelope:hover{
+    transform:translateY(-8px);
+}
+
+.envelope-back{
+    position:absolute;
+    inset:0;
+    background:#e9b9c9;
+    border-radius:5px;
+}
+
+.envelope-front{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:100%;
+    background:#f3ccd9;
+    clip-path:polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    z-index:3;
+}
+
+.flap{
+    position:absolute;
+    top:0;
+    width:100%;
+    height:100%;
+    background:#df9fb5;
+    clip-path:polygon(0 0, 100% 0, 50% 58%);
+    transform-origin:top;
+    transition:transform 1s ease;
+    z-index:4;
+}
+
+.seal{
+    position:absolute;
+    top:67px;
+    left:50%;
+    transform:translateX(-50%);
+    width:48px;
+    height:48px;
+    background:#c77f98;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    font-size:23px;
+    z-index:5;
+    transition:.5s;
+}
+
+.letter{
+    position:absolute;
+    width:85%;
+    height:145px;
+    background:#fffdfb;
+    left:7.5%;
+    bottom:10px;
+    border-radius:5px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:18px;
+    color:#a5637d;
+    transition:1s;
+    z-index:2;
+}
+
+.envelope.open .flap{
+    transform:rotateX(180deg);
+    z-index:1;
+}
+
+.envelope.open .seal{
+    opacity:0;
+    transform:translateX(-50%) scale(.3);
+}
+
+.envelope.open .letter{
+    transform:translateY(-115px);
+}
+
+.hint{
+    font-size:12px;
+    letter-spacing:2px;
+    color:#b88999;
+    animation:pulse 1.8s infinite;
+}
+
+@keyframes pulse{
+    50%{opacity:.4;}
+}
+
+#invitation{
+    display:none;
+    background:linear-gradient(180deg,#fff6f9,#fffdfb);
+    padding:40px 20px;
+}
+
+.invite-card{
+    max-width:750px;
+    width:100%;
+    text-align:center;
+    padding:60px 30px;
+    border:1px solid #f0d5df;
+    outline:1px solid #f0d5df;
+    outline-offset:8px;
+    border-radius:5px;
+    background:rgba(255,255,255,.8);
+}
+
+.heart{
+    font-size:40px;
+    margin-bottom:25px;
+    animation:heartbeat 2s infinite;
+}
+
+@keyframes heartbeat{
+    50%{transform:scale(1.15);}
+}
+
+.invite-title{
+    font-family:'Playfair Display',serif;
+    font-size:20px;
+    letter-spacing:3px;
+    color:#b67b91;
+    margin-bottom:25px;
+}
+
+.names{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(40px,8vw,75px);
+    color:#b36d88;
+    line-height:1.3;
+}
+
+.and{
+    font-style:italic;
+    font-size:35px;
+    color:#d9a5b6;
+}
+
+.divider{
+    width:60px;
+    height:1px;
+    background:#d8a3b6;
+    margin:30px auto;
+}
+
+.message{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:20px;
+    line-height:1.9;
+    color:#9a7181;
+}
+
+.bottom-text{
+    margin-top:35px;
+    font-size:11px;
+    letter-spacing:3px;
+    color:#b98b9b;
+}
+
+button{
+    margin-top:35px;
+    border:1px solid #d9a2b5;
+    background:#f7e2ea;
+    color:#9d617a;
+    padding:14px 30px;
+    border-radius:50px;
+    cursor:pointer;
+    font-family:'DM Sans',sans-serif;
+    transition:.3s;
+}
+
+button:hover{
+    background:#e9b9c9;
+    color:white;
+    transform:translateY(-3px);
+}
+
+@media(max-width:500px){
+
+    .envelope{
+        width:220px;
+        height:150px;
+    }
+
+    .seal{
+        top:57px;
+    }
+
+    .invite-card{
+        padding:45px 18px;
+    }
+
+    .message{
+        font-size:17px;
+    }
+
+}
+.music-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    z-index:99;
+
+    background:#f7e2ea;
+    color:#9d617a;
+
+    border:1px solid #d9a2b5;
+    padding:12px 20px;
+    border-radius:30px;
+
+    font-size:13px;
+    font-family:'DM Sans',sans-serif;
+
+    cursor:pointer;
+
+    box-shadow:0 5px 20px rgba(180,100,130,.15);
+
+    transition:all .3s ease;
+}
+
+.music-btn:hover{
+    background:#e9b9c9;
+    color:white;
+    transform:translateY(-3px);
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="screen" id="opening">
+
+    <div class="content">
+
+        <p class="tag">A LITTLE DREAM • A BIG LOVE</p>
+
+        <h1>Our Little<br>Wedding Dream</h1>
+
+        <p class="subtitle">
+            A tiny invitation to a beautiful dream 🎀
+        </p>
+
+        <div class="envelope" id="envelope">
+
+            <div class="envelope-back"></div>
+
+            <div class="letter">
+                A little dream for us ♡
+            </div>
+
+            <div class="flap"></div>
+
+            <div class="envelope-front"></div>
+
+            <div class="seal">♥</div>
+
+        </div>
+
+        <p class="hint">CLICK THE ENVELOPE TO OPEN</p>
+
+    </div>
+
+</section>
+
+
+<section class="screen" id="invitation">
+
+    <div class="invite-card">
+
+        <div class="heart">♡</div>
+
+        <p class="invite-title">
+            YOU ARE INVITED TO OUR DREAM
+        </p>
+
+        <div class="names">
+            harsh
+            <div class="and">&</div>
+            tiya
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="message">
+            A dream filled with little flowers,<br>
+            warm hugs, happy tears and endless smiles...<br>
+            a little world where every moment<br>
+            feels like a fairytale. 🎀
+        </p>
+
+        <p class="bottom-text">
+            A DREAM WE MADE WITH LOVE
+        </p>
+
+        <button onclick="alert('Our little dream is just beginning ♡')">
+            A little more of our dream ♡
+        </button>
+
+    </div>
+
+</section>
+
+<audio id="bgMusic" loop>
+    <source src="songs/song.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" class="music-btn">
+    ♫ Music
+</button>
+
+<script>
+const envelope = document.getElementById("envelope");
+const opening = document.getElementById("opening");
+const invitation = document.getElementById("invitation");
+
+const bgMusic = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+envelope.addEventListener("click", function(){
+
+    envelope.classList.add("open");
+
+    bgMusic.play().then(function(){
+
+        musicBtn.innerHTML = "♫ Music On";
+
+    }).catch(function(){
+
+        musicBtn.innerHTML = "♫ Play Music";
+
+    });
+
+    setTimeout(function(){
+
+        opening.style.display = "none";
+        invitation.style.display = "flex";
+
+    }, 1300);
+
+});
+
+
+musicBtn.addEventListener("click", function(){
+
+    if(bgMusic.paused){
+
+        bgMusic.play();
+        musicBtn.innerHTML = "♫ Music On";
+
+    }else{
+
+        bgMusic.pause();
+        musicBtn.innerHTML = "♫ Music Off";
+
+    }
+
+});
+
+
+// Floating petals
+
+for(let i = 0; i < 20; i++){
+
+    const petal = document.createElement("div");
+
+    petal.className = "petal";
+
+    petal.innerHTML = Math.random() > .5 ? "♡" : "✿";
+
+    petal.style.left = Math.random() * 100 + "%";
+
+    petal.style.animationDuration =
+    (5 + Math.random() * 8) + "s";
+
+    petal.style.animationDelay =
+    Math.random() * 8 + "s";
+
+    petal.style.fontSize =
+    (12 + Math.random() * 18) + "px";
+
+    opening.appendChild(petal);
+
+}
+
+</script>
+
+</body>
+</html>
